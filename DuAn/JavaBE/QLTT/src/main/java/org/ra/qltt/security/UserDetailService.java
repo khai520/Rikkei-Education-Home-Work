@@ -1,6 +1,7 @@
 package org.ra.qltt.security;
 
 import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.NullMarked;
 import org.ra.qltt.model.entity.Users;
 import org.ra.qltt.repository.UserRepository;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -16,6 +17,7 @@ import java.util.List;
 public class UserDetailService implements UserDetailsService {
     private final UserRepository userRepository;
     @Override
+    @NullMarked
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         Users user = userRepository.getUsersByUsername(username);
         if (user == null) {
